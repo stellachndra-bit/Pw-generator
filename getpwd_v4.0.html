@@ -1,0 +1,300 @@
+<html>
+<head>
+<title>Administrator Passwords Generator v4.0 for bioMerieux's Diagnosis Equipments</title>
+
+<script language="javascript">
+<!--
+
+function div(op1, op2) {
+ return (op1 / op2 - op1 % op2 / op2);
+}
+
+function addition () {
+var somme = 0;
+for(i=0 ; i< arguments.length ; i++)
+somme += arguments[i];
+return somme;
+}
+
+function showpwd(theform) {
+
+ ToHour  = theform.hour.value;
+ ToHourN = Number(ToHour)+1;
+ ToDay   = theform.day.value;
+ ToMonth = theform.month.value;
+ ToYear  = theform.year.value;
+
+ Pwd1 = 12345 + div(ToYear, ToMonth);
+ Pwd2 = 56789 + div(ToMonth, ToYear);
+ Pwd3 = (Number(ToDay) + Number(ToMonth) + Number(ToYear)) * ToDay;
+
+ document.all["adminpwd"].innerHTML= " "+Pwd1+Pwd2;
+ document.all["adminpwdvalid"].innerHTML= " valid only for "+ToMonth+"/"+ToYear;
+ document.all["observapwdvalid"].innerHTML= " valid only for "+ToMonth+"/"+ToYear;
+
+ document.all["remotepwd"].innerHTML= " "+Pwd1+Pwd2;
+ document.all["remotepwdvalid"].innerHTML= " valid only for "+ToMonth+"/"+ToYear;
+
+
+ Pwd1 = 12345 + div(ToDay * ToYear, ToMonth * (Number(ToHour) + 1));
+ Pwd2 = 56789 + div(ToMonth * ToYear, ToDay * (Number(ToHour) + 1));
+
+ document.all["temppwd"].innerHTML= " "+Pwd1+Pwd2;
+ document.all["temppwdvalid"].innerHTML= " valid only for "+ToDay+"/"+ToMonth+"/"+ToYear+" between "+ToHour+"-"+ToHourN+"h";
+ document.all["observapwd"].innerHTML= " "+"BMX"+Pwd3;
+ 
+ 
+ Pwd1 = 123456 + div(ToYear, ToMonth) + ToYear * ToMonth * 29;
+ Char1 = String.fromCharCode(97 + div(Pwd1,10)%26);
+ Char2 = String.fromCharCode(97 + div(Pwd1,100)%26);
+ Char3 = String.fromCharCode(97 + div(Pwd1,1000)%26);
+ document.all["adminpwdcomplex"].innerHTML= " "+Char1+Char2+Char3+"_"+Pwd1;
+ document.all["adminpwdvalidcomplex"].innerHTML= " valid only for "+ToMonth+"/"+ToYear;
+ 
+ document.all["remotepwdcomplex"].innerHTML= " "+Char1+Char2+Char3+"_"+Pwd1;
+ document.all["remotepwdvalidcomplex"].innerHTML= " valid only for "+ToMonth+"/"+ToYear;
+
+ 
+ Pwd1 = 123456 + div((ToYear * 101), ToMonth) + (Number(ToHour) + 1) * ToDay * 1117;
+ Char1 = String.fromCharCode(97 + div(Pwd1,10)%26);
+ Char2 = String.fromCharCode(97 + div(Pwd1,100)%26);
+ Char3 = String.fromCharCode(97 + div(Pwd1,1000)%26);
+ document.all["temppwdcomplex"].innerHTML= " "+Char1+Char2+Char3+"_"+Pwd1;
+ document.all["temppwdvalidcomplex"].innerHTML= " valid only for "+ToDay+"/"+ToMonth+"/"+ToYear+" between "+ToHour+"-"+ToHourN+"h";
+  
+ return false;
+}
+
+//-->
+</script>
+
+</head>
+
+<body onload=window.resizeTo(680,840)>
+
+<center>
+<br>
+
+<table width=610 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=#C6D7FF>
+   <tr><td align=center>
+
+<br>
+<font face='arial, helvetica' size='3'>
+<b>Enter Customer Computer <u>LOCAL</u> Date/Time (only hours)</b>
+</font>
+
+<form enctype="multipart/form-data" method="POST" onSubmit="return showpwd(this)">
+
+ <script language="Javascript">
+ <!--
+
+  var today = new Date();
+  var month_array=new Array("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
+  var month=today.getMonth();
+  var dtoday=today.getDate();
+
+  document.write("<font face='arial, helvetica' size='3'><b>DATE: </b><select name='day'>");
+  for (i=1; i<32; i++){
+	if (dtoday == i){
+		document.write("<option selected value=",i,">",i,"</option>");
+	}
+	else {
+		document.write("<option value=",i,">",i,"</option>");
+	}
+  }
+  document.write("</select>");
+
+  document.write("<select name='month'>");
+  for (i=0; i<12; i++){
+	if (month == i){
+		document.write("<option selected value=",i+1,">",month_array[i],"</option>");
+	}
+	else {
+		document.write("<option value=",i+1,">",month_array[i],"</option>");
+	}
+  }
+  document.write("</select>");
+
+  document.write("<select name='year'>");
+  for (i=-5; i<0; i++){
+	document.write("<option value=",today.getFullYear()+i,">",today.getFullYear()+i,"</option>"); }
+  document.write("<option selected value=",today.getFullYear(),">",today.getFullYear(),"</option>");
+  for (i=1; i<10; i++){
+	document.write("<option value=",today.getFullYear()+i,">",today.getFullYear()+i,"</option>"); }
+  document.write("</select>");
+
+  document.write("<b>&nbsp&nbsp HOUR: </b></font><select name='hour'>");
+  document.write("<option selected value='0'>",0,"</option>");
+  for (i=1; i<24; i++){
+	document.write("<option value=",i,">",i,"</option>");
+  }
+  document.write("</select>");
+
+ //-->
+ </script> 
+
+ <br><br>
+ <input type="submit" value="Get Account Passwords">
+
+ <br><br>
+  
+<table bgcolor=#003C73 cellspacing=0>
+ <tr><td>
+
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>Legacy password</b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+
+ </td><td width=10 bgcolor=#C6D7FF></td><td>
+  
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>Complex password</b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+
+ </td></tr>
+ <tr><td>
+
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>[ <font color='blue'>bmx_admin</font> ]</b></font></td></tr>
+  </table>
+  </td></tr> 
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font color='red' face='arial, helvetica' size='3'><b><div id='adminpwd'>...</div></b></font><font color='blue' face='arial, helvetica' size='1'><b><div id='adminpwdvalid'>...</div></b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+
+ </td><td width=10 bgcolor=#C6D7FF></td><td>
+  
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>[ <font color='blue'>bmx_admin</font> ]</b></font></td></tr>
+  </table>
+  </td></tr> 
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font color='red' face='arial, helvetica' size='3'><b><div id='adminpwdcomplex'>...</div></b></font><font color='blue' face='arial, helvetica' size='1'><b><div id='adminpwdvalidcomplex'>...</div></b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+
+ </td></tr>
+ <tr><td>
+
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>[ <font color='blue'>bmx_remote</font> ]</b></font></td></tr>
+  </table>
+  </td></tr> 
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font color='red' face='arial, helvetica' size='3'><b><div id='remotepwd'>...</div></b></font><font color='blue' face='arial, helvetica' size='1'><b><div id='remotepwdvalid'>...</div></b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+
+ </td><td width=10 bgcolor=#C6D7FF></td><td>
+  
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>[ <font color='blue'>bmx_remote</font> ]</b></font></td></tr>
+  </table>
+  </td></tr> 
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font color='red' face='arial, helvetica' size='3'><b><div id='remotepwdcomplex'>...</div></b></font><font color='blue' face='arial, helvetica' size='1'><b><div id='remotepwdvalidcomplex'>...</div></b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+
+ </td></tr>
+ <tr><td>
+  
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>[ <font color='blue'>temp_admin</font> ]</b></font></td></tr>
+  </table>
+  </td></tr> 
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font color='red' face='arial, helvetica' size='3'><b><div id='temppwd'>...</div></b></font><font color='blue' face='arial, helvetica' size='1'><b><div id='temppwdvalid'>...</div></b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+
+ </td><td width=10 bgcolor=#C6D7FF></td><td>
+  
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>[ <font color='blue'>temp_admin</font> ]</b></font></td></tr>
+  </table>
+  </td></tr> 
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font color='red' face='arial, helvetica' size='3'><b><div id='temppwdcomplex'>...</div></b></font><font color='blue' face='arial, helvetica' size='1'><b><div id='temppwdvalidcomplex'>...</div></b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+
+ </td></tr>
+ <tr><td>
+ 
+ <table width=220 bgcolor=#003C73 cellspacing=1>
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font face='arial, helvetica' size='3'><b>[ <font color='blue'>Observa</font> ]</b></font></td></tr>
+  </table>
+  </td></tr> 
+  <tr><td>
+  <table width=100% bgcolor=white>
+   <tr><td align=center><font color='red' face='arial, helvetica' size='3'><b><div id='observapwd'>...</div></b></font><font color='blue' face='arial, helvetica' size='1'><b><div id='observapwdvalid'>...</div></b></font></td></tr>
+  </table>
+  </td></tr> 
+ </table>
+ 
+ </td><td width=10 bgcolor=#C6D7FF></td><td bgcolor=#C6D7FF>
+  
+ 
+
+ </td></tr>
+</table>
+
+<br>
+<font color='red' face='arial, helvetica' size='3'>
+<b>BEWARE</b></font>
+<br>
+<font face='arial, helvetica'>
+Please note that "bmx_admin" and "temp_admin" accounts have full adminitrative rights on the User Computer ! <b>NEVER communicate</b> "bmx_admin" nor "bmx_remote" account password to customer, but only "temp_admin" in extreme necessity ! 
+</font>
+<font face='arial, helvetica' size='1'>
+<br><br><br><b>
+- Administrator Passwords Generator v4.0 for bioMerieux's Diagnosis Equipments and Observa / November 2011 -</b>
+</font>
+</form>
+
+</td></tr>
+</table>
+</td></tr> 
+</table>
+
+</center>
+</body>
+</html>
